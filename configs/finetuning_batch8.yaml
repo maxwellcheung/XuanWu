@@ -1,0 +1,52 @@
+task:
+  class: tasks.XuanWuPrediction
+  model:
+    class: models.XuanWuHead
+    num_mlp_layer: 2
+    model:
+      class: models.XuanWuAtomGate
+      input_dim: 698
+      esm_dim: 640
+      esm_proj_dim: 128
+      esm_proj_norm: true
+      hidden_dims:
+      - 128
+      - 128
+      - 128
+      - 128
+      num_relation: 7
+      edge_input_dim: 59
+      num_angle_bin: 8
+      short_cut: true
+      batch_norm: true
+      activation: relu
+      concat_hidden: false
+      readout: mean
+      use_attn: true
+      local_radius: 10.0
+      mutation_boost: 1.0
+      fusion_stage: atom_gate
+      gate_bias: -2.0
+  graph_construction_model:
+    class: GraphConstruction
+    node_layers: []
+    edge_layers:
+    - class: SequentialEdge
+      max_distance: 2
+    - class: SpatialEdge
+      radius: 10.0
+      max_distance: 5
+      max_num_neighbors: 32
+    - class: KNNEdge
+      k: 10
+      max_distance: 5
+    edge_feature: gearnet
+training:
+  expected_base_records: 4075
+  learning_rate: 5.0e-05
+  weight_decay: 0
+  batch_size: 8
+  gradient_accumulation: 1
+  max_epochs: 40
+  patience: 5
+  num_threads: 4

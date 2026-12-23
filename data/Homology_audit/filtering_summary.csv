@@ -1,0 +1,4 @@
+dataset,step,input_records,excluded_records,retained_records,accounting
+S4075_source,single_substitution_quality_control,6796,1,6795,Sequential quality-control stage; no deduplication
+S4075,external_benchmark_homology_filter,6795,2720,4075,Historical exclusions; external and cross-training hit attributions can overlap (see filter_hit_attribution.csv)
+MegaScale_clean,combined_S4075_and_external_homology_filter,266820,67591,199229,Historical exclusions; external and cross-training hit attributions can overlap (see filter_hit_attribution.csv)
